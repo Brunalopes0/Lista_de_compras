@@ -171,6 +171,23 @@ server.get("/produtos", (req, res) => __async(null, null, function* () {
     res.status(500).send({ mensagem: "erro ao consultar os dados" });
   }
 }));
+server.get("/produtos/:id", {
+  schema: {
+    params: produtos_params_schemas
+  }
+}, (req, res) => __async(null, null, function* () {
+  try {
+    const { id } = req.params;
+    const [resposta] = yield banco.query(
+      "SELECT * FROM produtos WHERE id = ?",
+      [id]
+    );
+    res.send(resposta);
+  } catch (error) {
+    console.error(500);
+    res.status(500).send({ mensagem: "Erro ao consultar os dados" });
+  }
+}));
 
 // src/components/schemas/lista_schemas.ts
 var lista_create_body_schemas = {
